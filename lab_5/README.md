@@ -6,7 +6,7 @@
 
 ## 0. Структура репозитория и запуск проекта
 
-Репозиторий организован в виде директории `lab_5`, содержащей общие утилиты в `common/`, исходный код и `Makefile.txt` в `src/`, объектные файлы в `src/objs/`, результаты рендеринга и скрипт для снятия метрик.
+Репозиторий организован в виде директории `lab_5`, содержащей общие утилиты в `common/`, сгенерированные изображения и графики в `images/`, исходный код и `Makefile.txt` в `src/`, объектные файлы в `src/objs/`, а также результаты и скрипт для снятия метрик.
 
 ```text
 lab_5/
@@ -14,25 +14,27 @@ lab_5/
 │   ├── CycleTimer.h
 │   ├── ppm.cpp
 │   └── tasksys.cpp
-├── src/
-│   ├── objs/
-│   │   ├── main.o
-│   │   ├── mandelbrotSerial.o
-│   │   ├── mandelbrotThread.o
-│   │   └── ppm.o
-│   ├── Makefile.txt
-│   ├── main.cpp
-│   ├── mandelbrotSerial.cpp
-│   ├── mandelbrotThread.cpp
-│   ├── run_benchmark_mandelbrot.py
-│   ├── mandelbrot-serial.ppm
+├── images/
 │   ├── mandelbrot-serial.png
-│   ├── mandelbrot-thread.ppm
+│   ├── mandelbrot-serial.ppm
 │   ├── mandelbrot-thread.png
-│   ├── mandelbrot_benchmark_plot_block...
-│   ├── mandelbrot_benchmark_plot_strided...
-│   ├── mandelbrot_benchmark_results...
-│   └── README.md
+│   ├── mandelbrot-thread.ppm
+│   ├── mandelbrot_benchmark_plot_block.png
+│   └── mandelbrot_benchmark_plot_strided.png
+└── src/
+    ├── objs/
+    │   ├── main.o
+    │   ├── mandelbrotSerial.o
+    │   ├── mandelbrotThread.o
+    │   └── ppm.o
+    ├── Makefile.txt
+    ├── main.cpp
+    ├── mandelbrotSerial.cpp
+    ├── mandelbrotThread.cpp
+    ├── mandelbrot_benchmark_results_block.csv
+    ├── mandelbrot_benchmark_results_strided.csv
+    ├── run_benchmark_mandelbrot.py
+    └── README.md
 ```
 
 ### Сборка и запуск вручную
@@ -49,15 +51,15 @@ lab_5/
    *(Для пересборки с нуля при необходимости используйте `make -f Makefile.txt clean && make -f Makefile.txt`.)*
 
 3. **Запустите скомпилированный исполняемый файл:**
-   Запуск обычно поддерживает выбор числа потоков (`-t <N>`) и вида (`--view <1|2>`):
+   Запуск поддерживает выбор числа потоков (`-t <N>`) и вида (`--view <1|2>`):
    ```bash
    ./mandelbrot -t 4 --view 1
    ```
-   В результате выполнения обновятся выходные изображения `mandelbrot-serial.ppm` и `mandelbrot-thread.ppm` (а также соответствующие `.png`, если конвертация включена в пайплайне).
+   В результате выполнения будут сформированы выходные изображения `mandelbrot-serial.ppm` и `mandelbrot-thread.ppm` (итоговые изображения и графики сохранены в директории `lab_5/images/`).
 
 ### Запуск автоматического бенчмарка и построение графиков
 
-Для прогона серии экспериментов по числу потоков и видам с сохранением результатов и построением графиков используйте скрипт `run_benchmark_mandelbrot.py` из директории `src`:
+Для прогона серии экспериментов по числу потоков и видам с сохранением таблиц результатов (`mandelbrot_benchmark_results_...`) и построением графиков (`mandelbrot_benchmark_plot_...`) запустите скрипт из директории `src`:
 
 ```bash
 cd lab_5/src
